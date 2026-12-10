@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Level Up Academy</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f6fa;color:#17233b}
+header{background:#101d38;color:white;padding:35px 20px;text-align:center}
+h1{color:#d9b45b;font-size:32px}
+header p{font-size:17px}
+main{max-width:1000px;margin:30px auto;padding:15px}
+.intro{text-align:center;padding:20px}
+h2{color:#172b50}
+.courses{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.course{background:white;padding:22px;border-radius:12px;border:1px solid #ddd;box-shadow:0 3px 10px #0000000d}
+.course h3{color:#18345c}
+a{display:inline-block;background:#b58b35;color:white;padding:10px 15px;border-radius:7px;text-decoration:none}
+footer{background:#101d38;color:white;text-align:center;padding:25px;margin-top:40px}
+</style>
+</head>
+<body>
+<header>
+<h1>LEVEL UP ACADEMY</h1>
+<p>Liderazgo · Formación · Transformación</p>
+<p>Tu crecimiento comienza aquí</p>
+</header>
+<main>
+<section class="intro">
+<h2>Bienvenido a tu academia de liderazgo</h2>
+<p>Desarrolla tus habilidades, fortalece tu liderazgo y transforma tu futuro.</p>
+</section>
+<h2>Nuestros 20 cursos</h2>
+<div class="courses" id="courses"></div>
+</main>
+<footer>
+<p>LEVEL UP ACADEMY</p>
+<p>Formando líderes para transformar el futuro.</p>
+</footer>
+<script>
+const container=document.getElementById("courses");
+for(let i=1;i<=20;i++){
+const card=document.createElement("div");
+card.className="course";
+card.innerHTML=`<h3>Curso ${i}</h3><p>Formación en liderazgo y desarrollo personal.</p><a href="cursos/curso-${i}.pdf">Consultar curso</a>`;
+container.appendChild(card);
+}
+</script>
+</body>
+</html>
