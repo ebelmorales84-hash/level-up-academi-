@@ -16,37 +16,85 @@ main{max-width:1000px;margin:30px auto;padding:15px}
 h2{color:#172b50}
 .courses{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
 .course{background:white;padding:22px;border-radius:12px;border:1px solid #ddd;box-shadow:0 3px 10px #0000000d}
-.course h3{color:#18345c}
+.course h3{color:#18345c;overflow-wrap:anywhere}
 a{display:inline-block;background:#b58b35;color:white;padding:10px 15px;border-radius:7px;text-decoration:none}
 footer{background:#101d38;color:white;text-align:center;padding:25px;margin-top:40px}
+#status{text-align:center;margin:15px;color:#172b50}
 </style>
 </head>
 <body>
+
 <header>
 <h1>LEVEL UP ACADEMY</h1>
 <p>Liderazgo · Formación · Transformación</p>
 <p>Tu crecimiento comienza aquí</p>
 </header>
+
 <main>
 <section class="intro">
 <h2>Bienvenido a tu academia de liderazgo</h2>
 <p>Desarrolla tus habilidades, fortalece tu liderazgo y transforma tu futuro.</p>
 </section>
+
 <h2>Nuestros 20 cursos</h2>
+<p id="status">Cargando tus cursos...</p>
 <div class="courses" id="courses"></div>
 </main>
+
 <footer>
 <p>LEVEL UP ACADEMY</p>
 <p>Formando líderes para transformar el futuro.</p>
 </footer>
+
 <script>
-const container=document.getElementById("courses");
-for(let i=1;i<=20;i++){
-const card=document.createElement("div");
-card.className="course";
-card.innerHTML=`<h3>Curso ${i}</h3><p>Formación en liderazgo y desarrollo personal.</p><a href="cursos/curso-${i}.pdf">Consultar curso</a>`;
-container.appendChild(card);
-}
+const container = document.getElementById("courses");
+const status = document.getElementById("status");
+
+fetch("https://api.github.com/repos/ebelmorales84-hash/level-up-academi-/contents/?ref=main")
+.then(response => {
+  if (!response.ok) throw new Error("Error al consultar GitHub");
+  return response.json();
+})
+.then(files => {
+  const pdfs = files
+    .filter(file => file.type === "file" && file.name.toLowerCase().endsWith(".pdf"))
+    .sort((a, b) => a.name.localeCompare(b.name, "es", {numeric:true}));
+
+  container.innerHTML = "";
+
+  pdfs.forEach(file => {
+    const card = document.createElement("div");
+    card.className = "course";
+
+    const title = document.createElement("h3");
+    title.textContent = file.name.replace(/\.pdf$/i, "");
+
+    const description = document.createElement("p");
+    description.textContent = "Material de formación en liderazgo y desarrollo personal.";
+
+    const link = document.createElement("a");
+    link.href = file.download_url;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = "Consultar curso";
+
+    card.appendChild(title);
+    card.appendChild(description);
+    card.appendChild(link);
+    container.appendChild(card);
+  });
+
+  status.textContent = "Se encontraron " + pdfs.length + " cursos PDF.";
+
+  if (pdfs.length === 0) {
+    status.textContent = "No se encontraron documentos PDF.";
+  }
+})
+.catch(error => {
+  status.textContent = "No se pudieron cargar los cursos. Revisa GitHub e inténtalo de nuevo.";
+  console.error(error);
+});
 </script>
+
 </body>
 </html>
